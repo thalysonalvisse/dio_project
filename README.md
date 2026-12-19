@@ -30,7 +30,7 @@ Recomendamos o **Google Antigravity**, que tem limites de uso generosos para que
 | Claude Code | https://code.claude.com/docs |
 | Codex | https://developers.openai.com/codex |
 | OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
+| Hermes | https://hermesagent.com/docs |
 
 ### 2️⃣ Baixe o DIO Agent e abra no harness
 
@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Ajuda a entender riscos, avaliar severidade e orientar correções em ambientes autorizados | "Analise esta vulnerabilidade no meu código." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -140,3 +141,24 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
 
 Bons estudos, e vem com a gente. 🚀
+
+## Extensão: análise de vulnerabilidades
+
+Escolhi especializar o DIO Agent em AppSec defensiva porque estudantes que aprendem a programar também precisam aprender a reconhecer riscos e corrigi-los com responsabilidade. A especialização ensina o raciocínio de segurança, em vez de apenas apontar uma falha.
+
+### Arquivos criados ou alterados
+
+- `skills/vulnerability-analysis/SKILL.md`: processo, formato da avaliação e limites de segurança.
+- `skills/vulnerability-analysis/README.md`: explicação da skill para pessoas.
+- `agent/knowledge/security-basics.md`: vulnerabilidade, ameaça, risco, tríade CIA e boas práticas.
+- `agent/persona.md` e `AGENTS.md`: orientações de comportamento e registro da skill.
+- `README.md`: documentação desta especialização e do exercício.
+- `app.py` e `sql-injection-lab.md`: laboratório de SQL Injection com um único arquivo Python; a versão final usa consulta parametrizada.
+
+### Melhoria escolhida
+
+A análise segue um formato consistente: ativo e evidência, impacto, probabilidade, severidade, justificativa, correção e limites da validação. Para testes ativos, o agente primeiro confirma o contexto e a autorização.
+
+### Como usar no harness
+
+Instale um harness compatível com `AGENTS.md`, abra nele a pasta do projeto que contém esse arquivo e peça uma revisão defensiva do `app.py`. Por exemplo: "Revise este arquivo para SQL Injection. Mostre as evidências, avalie impacto, probabilidade e severidade, e sugira uma validação local segura." O exercício e a comparação entre as etapas estão em `sql-injection-lab.md`.
